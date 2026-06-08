@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+
+before=~/worktrees/cabal/master
+after=~/HaskellFoundation/clones/cabal
+
+(cd "$before" && cabal build cabal-install)
+(cd "$old" && cabal build cabal-install)
+
+old=$(cd "$before" && cabal list-bin cabal-install)
+new=$(cd "$old" && cabal list-bin cabal-install)
+dir=$($(cabal list-bin .) --hierarchical 5001 2>/dev/null)
+
+cd $dir
+$old build
+cat > old <<EOF
+#!/usr/bin/env bash
+$old repl --repl-options='-e ()'
+EOF
+cat > new <<EOF
+#!/usr/bin/env bash
+$new repl --repl-options='-e ()'
+EOF
+chmod 755 old new
+bench ./old ./new

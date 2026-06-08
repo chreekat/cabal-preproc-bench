@@ -1,0 +1,14 @@
+cabal-version:      3.4
+name:               cabal-preproc-bench
+version:            0
+synopsis:           Generate a tree-shaped cabal package for the preprocessor benchmark
+build-type:         Simple
+
+executable preproc-bench
+    main-is:          Main.hs
+    default-language: GHC2024
+    ghc-options:      -Wall
+    build-depends:
+        base
+      , directory
+      , filepath
